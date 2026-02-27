@@ -1,0 +1,29 @@
+<nav class="bg-gradient-to-r from-blue-950 to-blue-900 shadow-xl px-8 py-4 flex justify-between items-center">
+
+    <!-- Logo / Brand -->
+    <div class="flex items-center gap-3">
+        <div
+            class="w-10 h-10 bg-primary-accent rounded-xl flex items-center justify-center font-bold text-white shadow-lg">
+            🎓
+        </div>
+        <h1 class="text-white text-xl font-bold tracking-wide">
+            Student Management
+        </h1>
+    </div>
+
+    <!-- Navigation -->
+    <div class="flex items-center gap-8">
+
+        <a routerLink="/list" routerLinkActive="text-white border-b-2 border-primary-accent"
+            [routerLinkActiveOptions]="{ exact: true }" class="text-gray-300 hover:text-white transition pb-1">
+            Liste des Étudiants
+        </a>
+
+        <a routerLink="/add" routerLinkActive="text-white border-b-2 border-primary-accent"
+            class="text-gray-300 hover:text-white transition pb-1">
+            Ajouter un Étudiant
+        </a>
+
+    </div>
+
+</nav>

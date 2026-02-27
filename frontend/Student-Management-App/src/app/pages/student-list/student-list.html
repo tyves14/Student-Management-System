@@ -1,0 +1,232 @@
+<div class="space-y-8 text-white">
+
+    <!-- Cartes statistiques -->
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+
+        <div class="bg-gradient-to-br from-dark-blue to-gray-900 p-6 rounded-2xl shadow-xl hover:scale-105 transition">
+            <p class="text-gray-400">Total étudiants</p>
+            <h2 class="text-4xl font-bold mt-2">{{ totalStudents }}</h2>
+        </div>
+
+        <div
+            class="bg-gradient-to-br from-blue-600/20 to-blue-900/20 p-6 rounded-2xl shadow-xl hover:scale-105 transition">
+            <p class="text-blue-400">Programmation</p>
+            <h2 class="text-4xl font-bold mt-2">{{ totalProgrammation }}</h2>
+        </div>
+
+        <div
+            class="bg-gradient-to-br from-purple-600/20 to-purple-900/20 p-6 rounded-2xl shadow-xl hover:scale-105 transition">
+            <p class="text-purple-400">Réseaux</p>
+            <h2 class="text-4xl font-bold mt-2">{{ totalReseaux }}</h2>
+        </div>
+
+        <div
+            class="bg-gradient-to-br from-green-600/20 to-green-900/20 p-6 rounded-2xl shadow-xl hover:scale-105 transition">
+            <p class="text-green-400">Actifs</p>
+            <h2 class="text-4xl font-bold mt-2">{{ totalActifs }}</h2>
+        </div>
+
+        <div
+            class="bg-gradient-to-br from-red-600/20 to-red-900/20 p-6 rounded-2xl shadow-xl hover:scale-105 transition">
+            <p class="text-red-400">Inactifs</p>
+            <h2 class="text-4xl font-bold mt-2">{{ totalInactifs }}</h2>
+        </div>
+
+    </div>
+
+    <!-- Tableau -->
+    <div class="bg-dark-blue rounded-2xl shadow-2xl p-6 space-y-6">
+
+        <!-- 🔍 Barre Recherche + Filtres -->
+        <div class="flex flex-wrap gap-4 justify-between items-center">
+
+            <!-- Recherche -->
+            <div class="relative">
+                <input type="text" [(ngModel)]="searchTerm" (input)="applyFilters()" placeholder="Rechercher..."
+                    class="bg-gray-800 text-white pl-10 pr-4 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-accent transition w-64" />
+                <span class="absolute left-3 top-2.5 text-gray-400">🔍</span>
+            </div>
+
+            <!-- Filtres -->
+            <div class="flex gap-3">
+
+                <select [(ngModel)]="selectedFiliere" (change)="applyFilters()"
+                    class="bg-gray-800 text-white px-4 py-2 rounded-xl focus:ring-2 focus:ring-primary-accent transition">
+                    <option value="">Toutes les filières</option>
+                    <option value="Programmation">Programmation</option>
+                    <option value="Reseaux">Réseaux</option>
+                </select>
+
+                <select [(ngModel)]="selectedStatut" (change)="applyFilters()"
+                    class="bg-gray-800 text-white px-4 py-2 rounded-xl focus:ring-2 focus:ring-primary-accent transition">
+                    <option value="">Tous les statuts</option>
+                    <option value="Actif">Actif</option>
+                    <option value="Inactif">Inactif</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- 📊 TABLE -->
+        <div class="overflow-x-auto">
+            <table class="w-full table-fixed border-separate border-spacing-y-3">
+
+                <!-- HEAD -->
+                <thead>
+                    <tr class="text-gray-400 text-sm uppercase tracking-wider">
+
+                        <th class="p-3 w-[20%] text-center cursor-pointer hover:text-white transition"
+                            (click)="sort('nom')">
+                            Étudiant {{ getSortIcon('nom') }}
+                        </th>
+
+                        <th class="p-3 w-[20%] text-center cursor-pointer hover:text-white transition"
+                            (click)="sort('filiere')">
+                            Cursus {{ getSortIcon('filiere') }}
+                        </th>
+
+                        <th class="p-3 w-[15%] text-center cursor-pointer hover:text-white transition"
+                            (click)="sort('anneeInscription')">
+                            Année {{ getSortIcon('anneeInscription') }}
+                        </th>
+
+                        <th class="p-3 w-[15%] text-center cursor-pointer hover:text-white transition"
+                            (click)="sort('statut')">
+                            Statut {{ getSortIcon('statut') }}
+                        </th>
+
+                        <th class="p-3 w-[20%] text-center">
+                            Actions
+                        </th>
+
+                    </tr>
+                </thead>
+
+                <!-- BODY -->
+                <tbody>
+                    <tr *ngFor="let student of paginatedStudents"
+                        class="bg-gray-800 hover:bg-gray-700 transition rounded-xl text-sm">
+
+                        <!-- Étudiant -->
+                        <td class="p-3">
+                            <div class="flex items-center gap-3">
+
+                                <div class="w-10 h-10 flex-shrink-0 bg-primary-accent rounded-full 
+                                            flex items-center justify-center font-bold text-white">
+                                    {{ student.prenom[0] }}{{ student.nom[0] }}
+                                </div>
+
+                                <div class="min-w-0">
+                                    <p class="font-semibold truncate">
+                                        {{ student.prenom }} {{ student.nom }}
+                                    </p>
+                                    <p class="text-gray-400 text-sm truncate">
+                                        {{ student.email }}
+                                    </p>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <!-- Cursus -->
+                        <td class="p-3 text-center">
+                            <p class="font-medium">{{ filiereMap[student.filiere] }}</p>
+                            <p class="text-gray-400 text-sm">{{ niveauMap[student.niveau] }}</p>
+                        </td>
+
+                        <!-- Année -->
+                        <td class="p-3 text-center font-medium">
+                            {{ student.anneeInscription }}
+                        </td>
+
+                        <!-- Statut -->
+                        <td class="p-3 text-center">
+                            <span [ngClass]="{
+                                'bg-green-600/20 text-green-400': student.statut === 'Actif',
+                                'bg-red-600/20 text-red-400': student.statut === 'Inactif'
+                                }" class="px-3 py-1 rounded-full text-sm inline-block">
+                                {{ statutMap[student.statut] }}
+                            </span>
+                        </td>
+
+                        <!-- Actions -->
+                        <td class="p-3 text-center space-x-2">
+                            <button [routerLink]="['/edit', student.id]"
+                                class="bg-yellow-500/20 text-yellow-400 px-3 py-1 rounded-lg hover:scale-110 transition">
+                                ✏️
+                            </button>
+
+                            <button (click)="openDeleteModal(student)"
+                                class="bg-red-600/20 text-red-400 px-3 py-1 rounded-lg hover:scale-110 transition">
+                                🗑
+                            </button>
+                        </td>
+
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <div class="flex justify-center items-center gap-2 mt-6">
+
+            <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1"
+                class="px-3 py-1 rounded-lg bg-gray-700 hover:bg-gray-600 transition">
+                ←
+            </button>
+
+            <span class="px-4 py-1 bg-primary-accent rounded-lg">
+                {{ currentPage }} / {{ totalPages }}
+            </span>
+
+            <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages"
+                class="px-3 py-1 rounded-lg bg-gray-700 hover:bg-gray-600 transition">
+                →
+            </button>
+
+        </div>
+    </div>
+
+</div>
+
+<div *ngIf="studentToDelete" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+
+    <div class="bg-dark-blue p-8 rounded-2xl shadow-2xl w-96 space-y-6">
+
+        <h2 class="text-xl font-semibold text-white">
+            Confirmer la suppression
+        </h2>
+
+        <p class="text-gray-400">
+            Supprimer
+            <span class="text-white font-semibold">
+                {{ studentToDelete.prenom }}
+                {{ studentToDelete.nom }}
+            </span> ?
+        </p>
+
+        <div class="flex justify-end gap-3">
+            <button (click)="closeModal()" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 transition">
+                Annuler
+            </button>
+
+            <button (click)="confirmDelete()" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 transition">
+                Supprimer
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Toast -->
+<div *ngIf="toastMessage"
+    class="fixed top-5 right-5 z-[100] px-6 py-3 rounded-xl shadow-2xl text-white transition-all duration-300"
+    [ngClass]="{
+       'bg-green-600': toastType === 'success',
+       'bg-red-600': toastType === 'error'
+     }">
+
+    {{ toastMessage }}
+</div>

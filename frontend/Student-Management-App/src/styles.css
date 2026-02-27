@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.input-style {
+    @apply w-full px-4 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none;
+}
+
+.btn-primary {
+    @apply bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 transition;
+}
+
+.btn-secondary {
+    @apply bg-gray-300 text-gray-800 px-6 py-2 rounded-xl hover:bg-gray-400 transition;
+}
+
+.form-input {
+    @apply w-full p-2 rounded border bg-gray-700 transition outline-none;
+}
+
+.form-valid {
+    @apply border-gray-500 focus:ring-2 focus:ring-blue-500;
+}
+
+.form-invalid {
+    @apply border-red-500 focus:ring-2 focus:ring-red-500;
+}
+
+.form-error-text {
+    @apply mt-1 text-sm text-red-400 flex items-center gap-2;
+}
+
+html {
+  scroll-behavior: smooth;
+}

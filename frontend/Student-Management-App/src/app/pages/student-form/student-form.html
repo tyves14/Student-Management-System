@@ -1,0 +1,201 @@
+<!-- Toast Notification -->
+<div *ngIf="toastMessage()"
+    class="fixed top-5 right-5 px-6 py-3 rounded-xl shadow-lg text-white transition-all duration-300" [ngClass]="{
+       'bg-green-600': toastType() === 'success',
+       'bg-red-600': toastType() === 'error'
+     }">
+
+    {{ toastMessage() }}
+</div>
+
+<div class="max-w-3xl mx-auto bg-gray-800 p-6 rounded-xl shadow-lg text-white">
+    <!-- Header avec bouton retour -->
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-xl font-semibold">
+            {{ steps[currentStep] }}
+        </h2>
+
+        <button type="button" (click)="goBack()"
+            class="flex items-center gap-2 text-gray-400 hover:text-white transition">
+            <span>X</span>
+            <span>Fermer</span>
+        </button>
+    </div>
+
+    <!-- Barre de progression -->
+    <div class="flex mb-6">
+        <div *ngFor="let step of steps; let i = index" class="flex-1 h-2 mx-1 rounded-full" [ngClass]="{
+           'bg-blue-600': currentStep >= i,
+           'bg-gray-600': currentStep < i
+         }">
+        </div>
+    </div>
+
+    <form [formGroup]="addStudent" (ngSubmit)="saveStudent()">
+        <!-- Step 1: Infos personnelles -->
+        <div *ngIf="currentStep === 0">
+            <div class="mb-4">
+                <label>Nom</label>
+                <input type="text" formControlName="nom" id="nom" class="form-input"
+                    [ngClass]="isInvalid('nom') ? 'form-invalid' : 'form-valid'">
+
+                <div *ngIf="isInvalid('nom')" class="form-error-text">
+                    ⚠ {{ getErrorMessage('nom') }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label>Prénom</label>
+                <input type="text" formControlName="prenom" id="prenom" class="form-input"
+                    [ngClass]="isInvalid('prenom') ? 'form-invalid' : 'form-valid'">
+
+                <div *ngIf="isInvalid('prenom')" class="form-error-text">
+                    ⚠ {{ getErrorMessage('prenom') }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label>Date de naissance</label>
+                <input type="date" formControlName="dateNaissance" id="dateNaissance" class="form-input"
+                    [ngClass]="isInvalid('dateNaissance') ? 'form-invalid' : 'form-valid'">
+
+                <div *ngIf="isInvalid('dateNaissance')" class="form-error-text">
+                    ⚠ {{ getErrorMessage('dateNaissance') }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label>Genre</label>
+                <select formControlName="genre" id="genre" class="form-input"
+                    [ngClass]="isInvalid('genre') ? 'form-invalid' : 'form-valid'">
+                    <option value="">-- Choisir --</option>
+                    <option *ngFor="let key of genreKeys" [value]="key">
+                        {{ genreMap[key] }}
+                    </option>
+                </select>
+
+                <div *ngIf="isInvalid('genre')" class="form-error-text">
+                    ⚠ {{ getErrorMessage('genre') }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label>Nationalité</label>
+                <select formControlName="nationalite" id="nationalite" class="form-input"
+                    [ngClass]="isInvalid('nationalite') ? 'form-invalid' : 'form-valid'">
+                    <option value="">-- Choisir --</option>
+                    <option *ngFor="let key of nationaliteKeys" [value]="key">
+                        {{ nationaliteMap[key] }}
+                    </option>
+                </select>
+
+                <div *ngIf="isInvalid('nationalite')" class="form-error-text">
+                    ⚠ {{ getErrorMessage('nationalite') }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Contact et cursus -->
+        <div *ngIf="currentStep === 1">
+            <div class="mb-4">
+                <label>Email</label>
+                <input type="email" formControlName="email" id="email" class="form-input"
+                    [ngClass]="isInvalid('email') ? 'form-invalid' : 'form-valid'">
+                <div *ngIf="isInvalid('email')" class="form-error-text">
+                    ⚠ {{ getErrorMessage('email') }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label>Téléphone</label>
+                <input type="text" formControlName="telephone" id="telephone" class="form-input"
+                    [ngClass]="isInvalid('telephone') ? 'form-invalid' : 'form-valid'">
+                <div *ngIf="isInvalid('telephone')" class="form-error-text">
+                    ⚠ {{ getErrorMessage('telephone') }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label>Adresse</label>
+                <input type="text" formControlName="adresse" id="adresse" class="form-input"
+                    [ngClass]="isInvalid('adresse') ? 'form-invalid' : 'form-valid'">
+
+                <div *ngIf="isInvalid('adresse')" class="form-error-text">
+                    ⚠ {{ getErrorMessage('adresse') }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label>Filière</label>
+                <select formControlName="filiere" id="filiere" class="form-input"
+                    [ngClass]="isInvalid('filiere') ? 'form-invalid' : 'form-valid'">
+                    <option value="">-- Choisir --</option>
+                    <option *ngFor="let key of filiereKeys" [value]="key">
+                        {{ filiereMap[key] }}
+                    </option>
+                </select>
+
+                <div *ngIf="isInvalid('filiere')" class="form-error-text">
+                    ⚠ {{ getErrorMessage('filiere') }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label>Niveau</label>
+                <select formControlName="niveau" id="niveau" class="form-input"
+                    [ngClass]="isInvalid('niveau') ? 'form-invalid' : 'form-valid'">
+                    <option value="">-- Choisir --</option>
+                    <option *ngFor="let key of niveauKeys" [value]="key">
+                        {{ niveauMap[key] }}
+                    </option>
+                </select>
+
+                <div *ngIf="isInvalid('niveau')" class="form-error-text">
+                    ⚠ {{ getErrorMessage('niveau') }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label>Année d’inscription</label>
+                <input type="number" formControlName="anneeInscription" id="anneeInscription" class="form-input"
+                    [ngClass]="isInvalid('anneeInscription') ? 'form-invalid' : 'form-valid'">
+
+                <div *ngIf="isInvalid('anneeInscription')" class="form-error-text">
+                    ⚠ {{ getErrorMessage('anneeInscription') }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label>Statut</label>
+                <select formControlName="statut" class="w-full p-2 rounded border border-gray-500 bg-gray-700">
+                    <option *ngFor="let key of statutKeys" [value]="key">
+                        {{ statutMap[key] }}
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between mt-6">
+
+            <!-- Bouton précédent UNIQUEMENT à l'étape 2 -->
+            <button *ngIf="currentStep === 1" type="button" (click)="prevStep()"
+                class="bg-gray-600 px-4 py-2 rounded hover:bg-gray-700">
+                ← Précédent
+            </button>
+
+            <!-- Bouton Suivant uniquement à l'étape 1 -->
+            <button type="button" (click)="nextStep()" *ngIf="currentStep === 0"
+                class="ml-auto bg-blue-600 px-4 py-2 rounded hover:bg-blue-700">
+                Suivant →
+            </button>
+
+            <!-- Bouton Enregistrer uniquement à l'étape 2 -->
+            <button type="submit" *ngIf="currentStep === 1" class="bg-green-600 px-4 py-2 rounded hover:bg-green-700">
+                Enregistrer
+            </button>
+
+        </div>
+
+    </form>
+</div>
